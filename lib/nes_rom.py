@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = []
+# ///
 """nes_rom.py - NES出力から表示専用ROMを作る。
 
 NROM（PRG 16KB、CHR 8KB、マッパー0）の最小構成。タイルはCHR先頭4KB

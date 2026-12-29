@@ -14,7 +14,7 @@ ROMで表示される絵そのものです。
 例えばNES全画面は次の1行で再現できます。
 
 ```sh
-python3 frame.py docs/sample/starry-night.jpg --aspect nes --basis height -o - | python3 pic2rom.py - --preset nes-full -o out-nes --rom out-nes.nes
+uv run frame.py docs/sample/starry-night.jpg --aspect nes --basis height -o - | uv run pic2rom.py - --preset nes-full -o out-nes --rom out-nes.nes
 ```
 
 ## 星月夜

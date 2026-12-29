@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = []
+# ///
 """md_rom.py - md_pce_palettes.py --target md の出力から表示専用MD ROMを作る。
 
 使い方:
-  python3 lib/md_pce_palettes.py docs/sample/great-wave.jpg --target md -o out-md
-  python3 lib/md_rom.py out-md -o great-wave-md.bin [--title PIC2ROM]
+  uv run lib/md_pce_palettes.py docs/sample/great-wave.jpg --target md -o out-md
+  uv run lib/md_rom.py out-md -o great-wave-md.bin [--title PIC2ROM]
 
 入力フォルダの tiles.chr / tilemap.bin（40x28=H40 320x224、または
 32x28=H32 256x224の16bitビッグエンディアンエントリ）/ palette.bin

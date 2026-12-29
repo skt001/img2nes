@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = ["pillow", "numpy"]
+# ///
 """tiles.py - 4色インデックス画像をNES/GBタイル化する。
 
 使い方:
-  python3 lib/tiles.py input.png -o out --tiles 128
-  python3 lib/tiles.py - -o out --target gb --tiles 256
+  uv run lib/tiles.py input.png -o out --tiles 128
+  uv run lib/tiles.py - -o out --target gb --tiles 256
 
 入力は quantize.py の出力（4色インデックスPNG）。- で標準入力。
 目標タイル数を超える場合は表示色の距離で似たタイルを統合する。

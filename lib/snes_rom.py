@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = []
+# ///
 """snes_rom.py - SNES出力フォルダから表示専用LoROMを作る。
 
 使い方:
-  python3 lib/snes_rom.py out-snes-pal16-fs -o starry-night-snes.sfc [--title PIC2ROM]
-  python3 lib/snes_rom.py out-snes-pal4-fs -o starry-night-snes2.sfc
+  uv run lib/snes_rom.py out-snes-pal16-fs -o starry-night-snes.sfc [--title PIC2ROM]
+  uv run lib/snes_rom.py out-snes-pal4-fs -o starry-night-snes2.sfc
 
 入力フォルダの tiles.chr / tilemap.bin（または nametable.bin、32x28の
 16bitエントリ）/ palette.bin（BGR555）を埋め込む。

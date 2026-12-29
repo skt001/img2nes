@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = ["pillow", "numpy"]
+# ///
 """snes_palettes.py - SNESタイル単位パレット割り当て。
 
 SNESのBGはタイルごとにパレットを選べる（2bpp: 4色x8本、4bpp: 16色x8本）。
@@ -6,8 +9,8 @@ SNESのBGはタイルごとにパレットを選べる（2bpp: 4色x8本、4bpp:
 つまり実質「背景色1 + (色数-1) x パレット本数」色を、タイル単位の制約付きで使える。
 
 使い方:
-  python3 lib/snes_palettes.py input.png -o out-snes-pal --palettes 8 --colors 16
-  python3 lib/snes_palettes.py input.png -o out-snes-pal2 --palettes 8 --colors 4
+  uv run lib/snes_palettes.py input.png -o out-snes-pal --palettes 8 --colors 16
+  uv run lib/snes_palettes.py input.png -o out-snes-pal2 --palettes 8 --colors 4
 
 手順:
   1. タイル平均色のk-meansでタイルをパレット本数ぶんの群に分ける（初期値）

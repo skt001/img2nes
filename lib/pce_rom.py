@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = []
+# ///
 """pce_rom.py - md_pce_palettes.py --target pce の出力から表示専用PCE ROMを作る。
 
 使い方:
-  python3 lib/md_pce_palettes.py docs/sample/great-wave.jpg --target pce -o out-pce
-  python3 lib/pce_rom.py out-pce -o great-wave-pce.pce
+  uv run lib/md_pce_palettes.py docs/sample/great-wave.jpg --target pce -o out-pce
+  uv run lib/pce_rom.py out-pce -o great-wave-pce.pce
 
 入力フォルダの tiles.chr / tilemap.bin（32x28=256x224の16bit
 リトルエンディアンBATエントリ）/ palette.bin（VCE形式512バイト）を

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = ["pillow", "numpy"]
+# ///
 """md_pce_palettes.py - メガドライブ / PCエンジン向けタイル単位パレット割り当て。
 
 割り当てエンジンは snes_palettes.convert を共用し、色の丸め（RGB333）と
@@ -31,8 +34,8 @@ PCエンジン（HuC6270 VDC + HuC6260 VCE）:
     表示階調は線形展開（0,36,73,...,255）で近似する
 
 使い方:
-  python3 lib/md_pce_palettes.py input.png --target md  -o out-md
-  python3 lib/md_pce_palettes.py input.png --target pce -o out-pce
+  uv run lib/md_pce_palettes.py input.png --target md  -o out-md
+  uv run lib/md_pce_palettes.py input.png --target pce -o out-pce
 出力: preview.png / tiles.chr / tilemap.bin / palette.bin
 previewは出力バイナリからの復号結果（自己検証）。
 """

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = ["pillow"]
+# ///
 """frame.py - 拡大縮小せず、比率に合わせて中央で切るか黒帯を付ける。
 
 使い方:
-  python3 frame.py input.png -o output.png --aspect nes --basis width
-  python3 frame.py input.png -o - --aspect nes | 次のコマンド -
-  python3 frame.py input.png -o output.png --aspect 16 9 --basis height
+  uv run frame.py input.png -o output.png --aspect nes --basis width
+  uv run frame.py input.png -o - --aspect nes | 次のコマンド -
+  uv run frame.py input.png -o output.png --aspect 16 9 --basis height
 
 --aspect はプリセット名（gb/nes/snes/retro/wide）か数字2つ。
 --basis は基準にする辺（width/height）。もう一方は比率から決まり、

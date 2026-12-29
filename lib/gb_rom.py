@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = []
+# ///
 """gb_rom.py - tiles.py --target gb の出力から表示専用GB ROMを作る。
 
 使い方:
-  python3 lib/gb_rom.py out-gb -o great-wave.gb [--title PIC2ROM]
+  uv run lib/gb_rom.py out-gb -o great-wave.gb [--title PIC2ROM]
 
 入力フォルダの tiles.chr / nametable.bin (20x18) / palette.bin (BGP) を
 32KB ROM (MBCなし) に埋め込む。初期化コードは手書きバイト列で、

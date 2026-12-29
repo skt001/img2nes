@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = ["pillow", "numpy"]
+# ///
 """pic2rom.py - 画像をレトロ機種のタイル・パレット・表示ROMへ変換する。
 
 機種は2系統に分かれる。
@@ -6,11 +9,11 @@
   SNES / MD / PCE: タイルごとにパレットを選ぶ。色数は多いがROMも大きい
 
 使い方:
-  python3 pic2rom.py input.png --preset nes-bg -o out --rom out.nes
-  python3 frame.py input.png --aspect nes -o - | \\
-      python3 pic2rom.py - --preset nes-full -o out --rom out.nes
-  python3 pic2rom.py --preset help
-  python3 pic2rom.py --usage
+  uv run pic2rom.py input.png --preset nes-bg -o out --rom out.nes
+  uv run frame.py input.png --aspect nes -o - | \\
+      uv run pic2rom.py - --preset nes-full -o out --rom out.nes
+  uv run pic2rom.py --preset help
+  uv run pic2rom.py --usage
 
 プリセットの中身は個別オプションで上書きできる。再現用の個別オプションは
 --preset help が一覧表示する。入力は - で標準入力（PNG等）。
@@ -68,7 +71,7 @@ def preset_help():
         opts = " ".join(f"--{k} {v}" for k, v in cfg.items())
         print(f"  --preset {name}")
         print(f"      {desc}")
-        print(f"      再現: pic2rom.py input.png {opts} -o out")
+        print(f"      再現: uv run pic2rom.py input.png {opts} -o out")
 
 
 def load_image(path):
@@ -205,9 +208,9 @@ def main():
     args = ap.parse_args()
 
     if args.usage:
-        print("使い方: pic2rom.py input.png --preset nes-bg -o out "
+        print("使い方: uv run pic2rom.py input.png --preset nes-bg -o out "
               "[--rom out.nes]")
-        print("プリセット一覧: pic2rom.py --preset help")
+        print("プリセット一覧: uv run pic2rom.py --preset help")
         return
     if args.preset == "help":
         preset_help()

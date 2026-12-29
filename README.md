@@ -11,15 +11,16 @@ ROMまで作る道具です。対象はNES、ゲームボーイ、スーパー�
 
 ## すぐ試す
 
-必要なものはPython 3とPillowとNumPyです（`pip install -r requirements.txt`）。比率を合わせてから変換する
-流れをパイプでつなぐと、1行でROMまで作れます。
+必要なものはuvです。各スクリプトの先頭に依存（PillowとNumPy）が
+書いてあるので、`uv run`で実行すると自動で揃います。比率を合わせてから
+変換する流れをパイプでつなぐと、1行でROMまで作れます。
 
 ```sh
-python3 frame.py docs/sample/starry-night.jpg --aspect nes --basis height -o - | python3 pic2rom.py - --preset nes-full -o out-nes --rom out-nes.nes
-python3 frame.py docs/sample/great-wave.jpg --aspect gb -o - | python3 pic2rom.py - --preset gb -o out-gb --rom out-gb.gb
-python3 frame.py docs/sample/starry-night.jpg --aspect snes --basis height -o - | python3 pic2rom.py - --preset snes -o out-snes --rom out-snes.sfc
-python3 pic2rom.py docs/sample/great-wave.jpg --preset md -o out-md --rom out-md.bin
-python3 pic2rom.py docs/sample/great-wave.jpg --preset pce -o out-pce --rom out-pce.pce
+uv run frame.py docs/sample/starry-night.jpg --aspect nes --basis height -o - | uv run pic2rom.py - --preset nes-full -o out-nes --rom out-nes.nes
+uv run frame.py docs/sample/great-wave.jpg --aspect gb -o - | uv run pic2rom.py - --preset gb -o out-gb --rom out-gb.gb
+uv run frame.py docs/sample/starry-night.jpg --aspect snes --basis height -o - | uv run pic2rom.py - --preset snes -o out-snes --rom out-snes.sfc
+uv run pic2rom.py docs/sample/great-wave.jpg --preset md -o out-md --rom out-md.bin
+uv run pic2rom.py docs/sample/great-wave.jpg --preset pce -o out-pce --rom out-pce.pce
 ```
 
 出力フォルダにはタイルデータ（tiles.chr）、配置データ
@@ -33,14 +34,14 @@ python3 pic2rom.py docs/sample/great-wave.jpg --preset pce -o out-pce --rom out-
 絞って残りを文字やUIに回せる設定、全画面用はタイルを使い切る設定です。
 
 ```sh
-python3 pic2rom.py --preset help
+uv run pic2rom.py --preset help
 ```
 
 一覧には各プリセットを個別オプションで再現する方法も表示されます。
 プリセットの中身は個別オプションで上書きできます。
 
 ```sh
-python3 pic2rom.py docs/sample/starry-night.jpg --preset nes-bg --tiles 128 -o out --rom out.nes
+uv run pic2rom.py docs/sample/starry-night.jpg --preset nes-bg --tiles 128 -o out --rom out.nes
 ```
 
 最小の使い方は `--usage`、引数の詳しい解説は `-h` で表示されます。
@@ -72,7 +73,7 @@ python3 pic2rom.py docs/sample/starry-night.jpg --preset nes-bg --tiles 128 -o o
 パイプでつなぐこともできます。
 
 ```sh
-python3 frame.py docs/sample/starry-night.jpg --aspect nes --basis height -o - | python3 lib/quantize.py - -o - --pillow --size 256x240 | python3 lib/tiles.py - -o out-nes --tiles 256
+uv run frame.py docs/sample/starry-night.jpg --aspect nes --basis height -o - | uv run lib/quantize.py - -o - --pillow --size 256x240 | uv run lib/tiles.py - -o out-nes --tiles 256
 ```
 
 ## 方式について

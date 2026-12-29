@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = ["pillow", "numpy"]
+# ///
 """quantize.py - 4色化とNESパレット合わせ。
 
 使い方:
-  python3 lib/quantize.py input.png -o output.png --pillow [--size 256x240]
-  python3 lib/quantize.py input.png -o output.png --halftone
-  python3 lib/quantize.py input.png -o output.png --error-diffusion
+  uv run lib/quantize.py input.png -o output.png --pillow [--size 256x240]
+  uv run lib/quantize.py input.png -o output.png --halftone
+  uv run lib/quantize.py input.png -o output.png --error-diffusion
 
 出力は4色のインデックスPNG。パレットはNESマスターへ丸めた色。
 --pillow はカラー、--halftone と --error-diffusion は白黒。
