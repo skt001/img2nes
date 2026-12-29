@@ -9,6 +9,10 @@ ROMまで作る道具です。対象はNES、ゲームボーイ、スーパー�
 メガドライブ、PCエンジンはタイルごとにパレットを選ぶ方式で、
 色数は多い代わりにROMも大きくなります。
 
+![星月夜 nes-full](docs/sample/starry-night-nes-full.png)
+![神奈川沖浪裏 gb-fs](docs/sample/great-wave-gb-fs.png)
+![星月夜 snes](docs/sample/starry-night-snes.png)
+
 ## すぐ試す
 
 必要なものはuvです。各スクリプトの先頭に依存（PillowとNumPy）が
